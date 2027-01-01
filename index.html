@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TripWise — Smart Travel Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#" data-action="nav" data-view="dashboard">✈ TripWise</a>
+
+    <div class="search">
+      <form id="searchForm" role="search" novalidate>
+        <input id="searchInput" type="search" placeholder="Search a city, e.g. Paris" autocomplete="off" aria-label="Search destination">
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+      <div id="searchResults" class="results" aria-live="polite" hidden></div>
+    </div>
+
+    <div class="header-actions">
+      <span id="selectedBadge" class="badge">No destination</span>
+      <span id="loader" class="spinner" role="status" aria-label="Loading" hidden></span>
+      <button class="btn" data-action="refresh" title="Refresh weather and rates">⟳</button>
+      <button class="btn" data-action="nav" data-view="saved">Saved</button>
+      <button class="btn" data-action="nav" data-view="compare">Compare</button>
+      <button class="btn" data-action="theme" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <nav id="sidebar" class="sidebar" aria-label="Main">
+    <button data-action="nav" data-view="dashboard">🏠<span>Dashboard</span></button>
+    <button data-action="nav" data-view="saved">💾<span>Saved Trips</span></button>
+    <button data-action="nav" data-view="compare">⚖️<span>Compare</span></button>
+    <button data-action="nav" data-view="itinerary">🗓️<span>Itinerary</span></button>
+    <button data-action="nav" data-view="settings">⚙️<span>Settings</span></button>
+  </nav>
+
+  <main id="main" class="main"></main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Trip form -->
+  <dialog id="tripModal">
+    <form id="tripForm" novalidate>
+      <h2 id="tripTitle">New trip</h2>
+      <label>Trip name <input name="name" maxlength="60"></label>
+      <div class="row">
+        <label>Start date <input name="startDate" type="date"></label>
+        <label>End date <input name="endDate" type="date"></label>
+      </div>
+      <div class="row">
+        <label>Total budget <input name="budget" type="number" min="0" step="any"></label>
+        <label>Budget currency <select name="currency" data-currencies></select></label>
+      </div>
+      <label>Notes <textarea name="notes" rows="3"></textarea></label>
+      <p class="form-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn" data-action="close-modal">Cancel</button>
+        <button type="submit" class="btn primary">Save trip</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Activity form -->
+  <dialog id="activityModal">
+    <form id="activityForm" novalidate>
+      <h2 id="activityTitle">Add activity</h2>
+      <label>Title <input name="title" maxlength="80"></label>
+      <label>Location <input name="location" maxlength="80"></label>
+      <div class="row">
+        <label>Date <input name="date" type="date"></label>
+        <label>Category <select name="category"></select></label>
+      </div>
+      <div class="row">
+        <label>Start time <input name="start" type="time"></label>
+        <label>End time <input name="end" type="time"></label>
+      </div>
+      <label>Estimated cost (trip currency) <input name="cost" type="number" min="0" step="any"></label>
+      <label>Notes <textarea name="notes" rows="2"></textarea></label>
+      <p class="form-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn" data-action="close-modal">Cancel</button>
+        <button type="submit" class="btn primary">Save activity</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Activity details -->
+  <dialog id="detailModal"><div id="detailBody"></div></dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
